@@ -1,10 +1,10 @@
-name: Curtain motor
+name: Blind motor
 products:
   - id: x4il7hv0lv120rve
     model: A12
 entities:
   - entity: cover
-    class: curtain
+    class: blind
     dps:
       - id: 1
         name: control
@@ -16,14 +16,17 @@ entities:
             value: close
           - dps_val: stop
             value: stop
+      # dp 8 (percent_state) is reported very intermittently and
+      # unreliably by this device, so it is deliberately NOT named
+      # current_position here. Wiring it in as current_position caused
+      # the cover's computed state to flip unpredictably, which greyed
+      # out the open/close buttons in the UI even though the physical
+      # controller always allows both directions.
       - id: 8
-        name: current_position
+        name: percent_state
         type: integer
         unit: "%"
         optional: true
-        range:
-          min: 0
-          max: 100
   - entity: select
     name: Motor direction
     category: config

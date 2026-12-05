@@ -1,6 +1,6 @@
 name: Tap timer
 products:
-  - id: d4qm2jmqth1rlscj
+  - id: 5jotr6jtclzapmik
     manufacturer: Holman
     model: WX4
 entities:
@@ -806,6 +806,16 @@ entities:
         mask: "00000000000000ff"
         optional: true
         name: remaining_min
+  - entity: text
+    name: Manual timers
+    category: config
+    icon: "mdi:timer"
+    hidden: true
+    dps:
+      - id: 172
+        type: base64
+        optional: true
+        name: value
   - entity: text
     name: Timer delays
     category: config
